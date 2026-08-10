@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Emotion Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="background">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="icon">
+            🎙️
+        </div>
+
+        <h1>Speech Emotion Detection</h1>
+
+        <p>
+            Record your voice for a few seconds and let Artificial Intelligence
+            analyze your emotion from speech.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <button type="submit" class="btn">
+                <span>🎤 Record Voice</span>
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+
+        <div class="result">
+
+            <h2>{{ prediction_text }}</h2>
+
+            <h3>Confidence : {{ confidence }}</h3>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
